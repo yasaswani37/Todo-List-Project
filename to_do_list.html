@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+  <title>TODOS LIST</title>
+
+<style>
+body {
+    background-color: #f4f6fb;
+}
+
+.container {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #343a40;
+    font-weight: bold;
+}
+
+.form-control {
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.table {
+    background-color: white;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="#home">Home <span class="sr-only">(current)</span></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About</a>
+        </li>
+        <li class="nav-item">
+    <a class="nav-link" href="#items">Items</a>
+</li>
+        <li class="nav-item">
+          <a class="nav-link disabled" href="#">Contact</a>
+        </li>
+      </ul>
+      <form class="form-inline my-2 my-lg-0">
+        <input class="form-control mr-sm-2" type="search" id="searchTxt" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success my-2 my-sm-0" type="button" id="searchBtn">Search</button>
+      </form>
+    </div>
+  </nav>
+  <div class="container my-4" id="home">
+    <h2 class="text-center">TODOS LIST</h2>
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input type="text" class="form-control" id="title" aria-describedby="emailHelp">
+      <small id="emailHelp" class="form-text text-muted">Add an item to the list</small>
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+      <label for=date>Date</label>
+      <input type="date" class="form-control" id="date" aria-describedby="emailHelp">
+      <small id="emailHelp" class="form-text text-muted">add your date</small>
+    </div>
+
+    <button id="add" class="btn btn-primary">ADD TO LIST</button>
+    <button id="clear" class="btn btn-primary" onclick="clearStorage()">CLEAR LIST</button>
+    <div id="items" class="my-4">
+      <h2>Your items</h2>
+
+<div class="my-3">
+    <button class="btn btn-primary" onclick="filterTasks('all')">
+        All
+    </button>
+
+    <button class="btn btn-success" onclick="filterTasks('completed')">
+        Completed
+    </button>
+
+    <button class="btn btn-warning" onclick="filterTasks('pending')">
+        Pending
+    </button>
+</div>
+
+
+<div class="row text-center my-3">
+
+    <div class="col-md-4">
+        <div class="alert alert-primary">
+            Total Tasks: <span id="totalTasks">0</span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="alert alert-success">
+            Completed: <span id="completedTasks">0</span>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="alert alert-warning">
+            Pending: <span id="pendingTasks">0</span>
+        </div>
+    </div>
+
+</div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">sno</th>
+            <th scope="col">item title</th>
+            <th scope="col">item Description</th>
+            <th scope="col">date</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <th scope="row">1</th>
+            <td>do some work</td>
+            <td>working on html</td>
+            <td>19-12-2026</td>
+            <td><button class="btn btn-sm btn-primary">Delete</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="container my-5" id="about">
+    <h2>About</h2>
+    <p>
+      this is ato do list apllication.
+      it helps user add,manage and delete their daily tasks.
+      users can enter a title,description and date for each task. 
+    </p>
+  </div>
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+    integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+    crossorigin="anonymous"></script>
+  <script>
+
+    
+let add = document.getElementById("add");
+let editIndex = -1;
+
+// Add or Update item
+add.addEventListener("click", () => {
+
+    let tit = document.getElementById("title").value;
+    let desc = document.getElementById("exampleFormControlTextarea1").value;
+    let date = document.getElementById("date").value;
+
+    if (tit.trim() === "") {
+        alert("Please enter a title");
+        return;
+    }
+
+    let itemJsonArray = JSON.parse(localStorage.getItem("itemsJson")) || [];
+
+    if (editIndex === -1) {
+        itemJsonArray.push([tit, desc, date,false]);
+    } else {
+        itemJsonArray[editIndex] = [tit, desc, date,itemJsonArray[editIndex][3] || false];
+        editIndex = -1;
+        add.innerText = "ADD TO LIST";
+    }
+
+    localStorage.setItem("itemsJson", JSON.stringify(itemJsonArray));
+
+    document.getElementById("title").value = "";
+    document.getElementById("exampleFormControlTextarea1").value = "";
+    document.getElementById("date").value = "";
+
+    update();
+});
+
+// Display items
+
+function update() {
+
+    let itemJsonArray = JSON.parse(localStorage.getItem("itemsJson")) || [];
+
+    let tableBody = document.getElementById("tableBody");
+    let str = "";
+
+    itemJsonArray.forEach((element, index) => {
+
+        str += `
+        <tr>
+            <th scope="row">${index + 1}</th>
+
+            <td>
+                <input type="checkbox"
+                ${element[3] ? "checked" : ""}
+                onchange="toggleComplete(${index})">
+
+                <span style="${element[3] ? 'text-decoration: line-through;' : ''}">
+                    ${element[0]}
+                </span>
+            </td>
+
+            <td>${element[1]}</td>
+            <td>${element[2] || ""}</td>
+
+            <td>
+                <button class="btn btn-sm btn-warning"
+                onclick="editItem(${index})">Edit</button>
+
+                <button class="btn btn-sm btn-primary"
+                onclick="deleted(${index})">Delete</button>
+            </td>
+        </tr>`;
+    });
+
+    tableBody.innerHTML = str;
+
+// Task Counter
+
+let total = itemJsonArray.length;
+
+let completed = itemJsonArray.filter(
+    item => item[3] === true
+).length;
+
+let pending = total - completed;
+
+document.getElementById("totalTasks").innerText = total;
+
+document.getElementById("completedTasks").innerText = completed;
+
+document.getElementById("pendingTasks").innerText = pending;
+
+}
+
+function toggleComplete(index) {
+
+    let itemJsonArray = JSON.parse(localStorage.getItem("itemsJson")) || [];
+
+    itemJsonArray[index][3] = !itemJsonArray[index][3];
+
+    localStorage.setItem("itemsJson", JSON.stringify(itemJsonArray));
+
+    update();
+}
+
+
+// Edit item
+function editItem(index) {
+
+    let itemJsonArray = JSON.parse(localStorage.getItem("itemsJson")) || [];
+
+    document.getElementById("title").value = itemJsonArray[index][0];
+    document.getElementById("exampleFormControlTextarea1").value = itemJsonArray[index][1];
+    document.getElementById("date").value = itemJsonArray[index][2] || "";
+
+    editIndex = index;
+
+    add.innerText = "UPDATE ITEM";
+}
+
+// Delete item
+function deleted(itemIndex) {
+
+    let itemJsonArray = JSON.parse(localStorage.getItem("itemsJson")) || [];
+
+    itemJsonArray.splice(itemIndex, 1);
+
+    localStorage.setItem("itemsJson", JSON.stringify(itemJsonArray));
+
+    if (editIndex === itemIndex) {
+        editIndex = -1;
+        add.innerText = "ADD TO LIST";
+    } else if (editIndex > itemIndex) {
+        editIndex--;
+    }
+
+    update();
+}
+
+function filterTasks(status) {
+
+    let itemJsonArray = JSON.parse(localStorage.getItem("itemsJson")) || [];
+
+    let filteredItems = itemJsonArray.map((item, index) => {
+        return { item, index };
+    });
+
+    if (status === "completed") {
+        filteredItems = filteredItems.filter(
+            obj => obj.item[3] === true
+        );
+    }
+
+    else if (status === "pending") {
+        filteredItems = filteredItems.filter(
+            obj => obj.item[3] !== true
+        );
+    }
+
+    let tableBody = document.getElementById("tableBody");
+    let str = "";
+
+    filteredItems.forEach((obj, i) => {
+
+        let element = obj.item;
+        let index = obj.index;
+
+        str += `
+        <tr>
+            <th>${i + 1}</th>
+
+            <td>
+                <input type="checkbox"
+                ${element[3] ? "checked" : ""}
+                onchange="toggleComplete(${index})">
+
+                <span style="${element[3] ? 'text-decoration: line-through;' : ''}">
+                    ${element[0]}
+                </span>
+            </td>
+
+            <td>${element[1]}</td>
+            <td>${element[2] || ""}</td>
+
+            <td>
+                <button class="btn btn-sm btn-warning"
+                onclick="editItem(${index})">Edit</button>
+
+                <button class="btn btn-sm btn-primary"
+                onclick="deleted(${index})">Delete</button>
+            </td>
+        </tr>`;
+    });
+
+    tableBody.innerHTML = str;
+}
+
+// Clear list
+function clearStorage() {
+
+    if (confirm("Do you want to clear all?")) {
+
+        localStorage.clear();
+
+        editIndex = -1;
+        add.innerText = "ADD TO LIST";
+
+        update();
+    }
+}
+
+update();
+
+    document.getElementById("searchBtn").addEventListener("click", function(){
+      let input = document.getElementById("searchTxt").value.toLowerCase();
+      let rows=document.querySelectorAll("#tableBody tr");
+      rows.forEach(row =>{
+        let text=row.innerText.toLowerCase();
+        if(text.includes(input)){
+          row.style.display="";
+        }else{
+          row.style.display="none";
+        }
+      })
+    })
+
+  </script>
+</body>
+
+</html>
